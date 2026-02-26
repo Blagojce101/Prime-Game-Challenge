@@ -2,14 +2,6 @@ export type GameCategory = "slots" | "table" | "live";
 
 export type ThemeMode = "light" | "dark";
 
-export type ModalSize = "sm" | "md" | "lg" | "fullscreen";
-
-export interface GameDetailsModal {
-  open: boolean;
-  game: Game | null;
-  size: ModalSize;
-}
-
 export interface Game {
   id: string;
   name: string;
@@ -21,7 +13,6 @@ export interface Game {
 export interface FilterState {
   searchQuery: string;
   category: GameCategory | "all";
-  showFavoritesOnly: boolean;
   provider: string | "all";
 }
 
@@ -38,7 +29,6 @@ export interface GameContextActions {
   toggleFavorite: (gameId: string) => void;
   setSearchQuery: (query: string) => void;
   setCategory: (category: GameCategory | "all") => void;
-  setShowFavoritesOnly: (show: boolean) => void;
   clearFilters: () => void;
   addToRecentlyViewed: (gameId: string) => void;
 }

@@ -1,8 +1,5 @@
 import { Box, Grid, Typography, Paper, Skeleton, Fade } from "@mui/material";
-import {
-  SentimentDissatisfied as NoResultsIcon,
-  Favorite as FavoriteIcon,
-} from "@mui/icons-material";
+import { SentimentDissatisfied as NoResultsIcon } from "@mui/icons-material";
 import GameCard from "./GameCard";
 import { useGameContext } from "../../contexts/GameContext/GameContext";
 
@@ -29,11 +26,10 @@ const GameCardSkeleton = () => {
 };
 
 interface EmptyStateProps {
-  showFavoritesOnly: boolean;
   hasSearchQuery: boolean;
 }
 
-const EmptyState = ({ showFavoritesOnly, hasSearchQuery }: EmptyStateProps) => {
+const EmptyState = ({ hasSearchQuery }: EmptyStateProps) => {
   return (
     <Fade in timeout={300}>
       <Paper
@@ -46,41 +42,21 @@ const EmptyState = ({ showFavoritesOnly, hasSearchQuery }: EmptyStateProps) => {
           borderColor: "divider",
           borderRadius: 3,
         }}>
-        {showFavoritesOnly ? (
-          <>
-            <FavoriteIcon
-              sx={{
-                fontSize: 64,
-                color: "text.disabled",
-                mb: 2,
-              }}
-            />
-            <Typography variant="h6" color="text.secondary" gutterBottom>
-              No Favorite Games Yet
-            </Typography>
-            <Typography variant="body2" color="text.disabled">
-              Click the heart icon on any game to add it to your favorites.
-            </Typography>
-          </>
-        ) : (
-          <>
-            <NoResultsIcon
-              sx={{
-                fontSize: 64,
-                color: "text.disabled",
-                mb: 2,
-              }}
-            />
-            <Typography variant="h6" color="text.secondary" gutterBottom>
-              No Games Found
-            </Typography>
-            <Typography variant="body2" color="text.disabled">
-              {hasSearchQuery
-                ? "Try adjusting your search terms or clearing filters."
-                : "Try selecting a different category or clearing filters."}
-            </Typography>
-          </>
-        )}
+        <NoResultsIcon
+          sx={{
+            fontSize: 64,
+            color: "text.disabled",
+            mb: 2,
+          }}
+        />
+        <Typography variant="h6" color="text.secondary" gutterBottom>
+          No Games Found
+        </Typography>
+        <Typography variant="body2" color="text.disabled">
+          {hasSearchQuery
+            ? "Try adjusting your search terms or clearing filters."
+            : "Try selecting a different category or clearing filters."}
+        </Typography>
       </Paper>
     </Fade>
   );
@@ -113,12 +89,7 @@ const GamesGrid = () => {
   }
 
   if (filteredGames.length === 0) {
-    return (
-      <EmptyState
-        showFavoritesOnly={filters.showFavoritesOnly}
-        hasSearchQuery={filters.searchQuery.length > 0}
-      />
-    );
+    return <EmptyState hasSearchQuery={filters.searchQuery.length > 0} />;
   }
 
   return (
@@ -131,7 +102,6 @@ const GamesGrid = () => {
         }}>
         Showing <strong>{filteredGames.length}</strong>{" "}
         {filteredGames.length === 1 ? "game" : "games"}
-        {filters.showFavoritesOnly && " (favorites only)"}
       </Typography>
 
       <Grid container spacing={3}>

@@ -25,7 +25,6 @@ const initialFilters: FilterState = {
   searchQuery: "",
   category: "all",
   provider: "all",
-  showFavoritesOnly: false,
 };
 
 const GameContext = createContext<GameContextType | undefined>(undefined);
@@ -112,16 +111,12 @@ export const GameProvider = ({ children }: GameProviderProps) => {
     setFilters((prev) => ({ ...prev, provider }));
   }, []);
 
-  const setShowFavoritesOnly = useCallback((show: boolean) => {
-    setFilters((prev) => ({ ...prev, showFavoritesOnly: show }));
-  }, []);
-
   const clearFilters = useCallback(() => {
     setFilters(initialFilters);
   }, []);
 
   const filteredGames = useMemo(() => {
-    return applyAllFilters(games, filters, favorites);
+    return applyAllFilters(games, filters);
   }, [games, filters, favorites]);
 
   const toggleExpandFilters = useCallback(() => {
@@ -142,7 +137,6 @@ export const GameProvider = ({ children }: GameProviderProps) => {
       setSearchQuery,
       setCategory,
       setProvider,
-      setShowFavoritesOnly,
       clearFilters,
       expandFilters,
       toggleExpandFilters,
@@ -160,7 +154,6 @@ export const GameProvider = ({ children }: GameProviderProps) => {
       setSearchQuery,
       setCategory,
       setProvider,
-      setShowFavoritesOnly,
       clearFilters,
       expandFilters,
       toggleExpandFilters,

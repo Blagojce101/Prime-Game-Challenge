@@ -51,8 +51,6 @@ Open https://prime-game-challenge.vercel.app/ in your browser.
 - **Context API** – state management
 - **LocalStorage** – persist favorites & recently viewed games
 
-> Note: I did not use Next.js or React Router since the app does not require multiple pages. Instead, I used a modal-based flow for game details, which keeps the UX simple and focused.
-
 ---
 
 ## Features
@@ -80,21 +78,20 @@ Open https://prime-game-challenge.vercel.app/ in your browser.
 
 ### Favorites
 - Add/remove games to favorites
-- "Show only favorites" toggle
+- Favorites Page - where are shown only favorite games
 - Favorites persist across refresh using **localStorage**
 
 ### Recently Viewed
 - Games you interact with are tracked
-- Displayed inside the game details modal
+- Displayed inside the game details page
 
-### Game Details Modal
-- Clicking a game opens a single reusable modal
+### Game Details Page
+- Clicking a game opens a new page where are shown game details
 - Clean layout with:
   - Large game image
   - Provider & category
   - Favorite toggle
   - “Start Game” button
-- Only one modal instance exists at a time (managed via context)
 
 ### Dark Mode
 - Light / dark theme toggle
@@ -107,9 +104,6 @@ Open https://prime-game-challenge.vercel.app/ in your browser.
   - Filters
   - Favorites
   - Recently viewed games
-- **ModalContext**
-  - Single global modal instance
-  - Dynamic content (game, size, etc.)
 - **ThemeContext**
   - Light/Dark theme management
 
@@ -143,7 +137,7 @@ interface Game {
 │   │   │   └── SearchBar.tsx 
 │   │   ├── games/
 │   │   │   ├── GameCard.tsx
-│   │   │   ├── GameDetailsModal.tsx
+│   │   │   ├── GameDetails.tsx
 │   │   │   ├── GamesGrid.tsx
 │   │   │   └── RecentlyViewed.tsx
 │   │   ├── layout/
@@ -152,8 +146,6 @@ interface Game {
 │   ├── contexts/
 │   │   ├── GameContext/
 │   │   │   └── GameContext.tsx
-│   │   ├── ModalContext/
-│   │   │   └── ModalContext.tsx
 │   │   └── ThemeContext/
 │   │       ├── themeConfig.ts
 │   │       └── ThemeContext.tsx

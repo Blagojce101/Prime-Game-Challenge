@@ -23,7 +23,7 @@ import {
   getCategoryDisplayName,
 } from "../../utils/gameFilters";
 import { useSnackbar } from "notistack";
-import { useModal } from "../../contexts/ModalContext/ModalContext";
+import { useNavigate } from "react-router-dom";
 
 interface GameCardProps {
   game: Game;
@@ -34,7 +34,7 @@ const GameCard = ({ game }: GameCardProps) => {
   const { enqueueSnackbar } = useSnackbar();
   const [imageLoaded, setImageLoaded] = useState(false);
   const isFavorite = favorites.includes(game.id);
-  const { openModal } = useModal();
+  const navigate = useNavigate();
 
   const handlePlay = (event: React.MouseEvent) => {
     event.stopPropagation();
@@ -56,9 +56,15 @@ const GameCard = ({ game }: GameCardProps) => {
     );
   };
 
+  const handleNavigate = () => {
+    navigate(`/${game.id}`, {
+      state: { game },
+    });
+  };
+
   return (
     <Card
-      onClick={() => openModal({ game, size: "md" })}
+      onClick={handleNavigate}
       sx={{
         height: "100%",
         display: "flex",
