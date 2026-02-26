@@ -1,6 +1,6 @@
 import React from "react";
 import { Box, Chip, useMediaQuery, useTheme } from "@mui/material";
-import { Apps as AllIcon, Favorite as FavoriteIcon } from "@mui/icons-material";
+import { Apps as AllIcon } from "@mui/icons-material";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faDice,
@@ -12,8 +12,7 @@ import { useGameContext } from "../../contexts/GameContext/GameContext";
 import { getCategoryDisplayName } from "../../utils/gameFilters";
 
 const CategoryFilters = () => {
-  const { filters, games, setShowFavoritesOnly, favorites, setCategory } =
-    useGameContext();
+  const { filters, games, setCategory } = useGameContext();
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
@@ -63,24 +62,6 @@ const CategoryFilters = () => {
             sx={{ flexShrink: 0, paddingX: 1 }}
           />
         ))}
-      </Box>
-
-      <Box sx={{ display: "flex", justifyContent: "center" }}>
-        <Chip
-          sx={{ paddingX: 1 }}
-          icon={
-            <FavoriteIcon
-              fontSize="small"
-              color={favorites.length !== 0 ? "error" : "inherit"}
-            />
-          }
-          label={`Favorites Only (${favorites.length})`}
-          clickable
-          disabled={favorites.length === 0}
-          color={filters.showFavoritesOnly ? "error" : "default"}
-          variant={filters.showFavoritesOnly ? "filled" : "outlined"}
-          onClick={() => setShowFavoritesOnly(!filters.showFavoritesOnly)}
-        />
       </Box>
     </Box>
   );

@@ -28,27 +28,15 @@ export const filterByProvider = (
   return games.filter((game) => game.provider === provider);
 };
 
-export const filterByFavorites = (
-  games: Game[],
-  favorites: string[],
-  showFavoritesOnly: boolean,
-): Game[] => {
-  if (!showFavoritesOnly) return games;
-
-  return games.filter((game) => favorites.includes(game.id));
-};
-
 export const applyAllFilters = (
   games: Game[],
   filters: FilterState,
-  favorites: string[],
 ): Game[] => {
   let filtered = [...games];
 
   filtered = filterBySearch(filtered, filters.searchQuery);
   filtered = filterByCategory(filtered, filters.category);
   filtered = filterByProvider(filtered, filters.provider);
-  filtered = filterByFavorites(filtered, favorites, filters.showFavoritesOnly);
 
   return filtered;
 };

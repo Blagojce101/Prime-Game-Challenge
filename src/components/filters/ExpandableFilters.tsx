@@ -10,7 +10,6 @@ const ExpandableFilters = () => {
   const hasActiveFilters =
     filters.searchQuery !== "" ||
     filters.category !== "all" ||
-    filters.showFavoritesOnly ||
     filters.provider !== "all";
 
   return (

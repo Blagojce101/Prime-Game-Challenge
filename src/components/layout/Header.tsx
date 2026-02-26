@@ -15,10 +15,12 @@ import {
 } from "@mui/icons-material";
 import { useThemeContext } from "../../contexts/ThemeContext/ThemeContext";
 import { useGameContext } from "../../contexts/GameContext/GameContext";
+import { useNavigate } from "react-router-dom";
 
 const Header = () => {
   const { mode, toggleTheme } = useThemeContext();
   const { favorites } = useGameContext();
+  const navigate = useNavigate();
 
   return (
     <AppBar
@@ -30,7 +32,14 @@ const Header = () => {
         borderColor: "divider",
       }}>
       <Toolbar sx={{ justifyContent: "space-between" }}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1.5,
+            cursor: "pointer",
+          }}
+          onClick={() => navigate("/")}>
           <CasinoIcon
             sx={{
               fontSize: 32,
@@ -62,7 +71,10 @@ const Header = () => {
         {/* Actions */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <Tooltip title={`${favorites.length} favorites`}>
-            <IconButton color="inherit" sx={{ color: "text.secondary" }}>
+            <IconButton
+              color="inherit"
+              sx={{ color: "text.secondary" }}
+              onClick={() => navigate("/favorites")}>
               <Badge badgeContent={favorites.length} color="secondary">
                 <FavoriteIcon
                   sx={{
